@@ -25,5 +25,5 @@ $checks = @{
     'sc3-plugins'     = Join-Path $scDir 'Extensions\SC3plugins'
 }
 foreach ($k in $checks.Keys) {
-    if (Test-Path $checks[$k]) { Write-Host "[ok]      $k" } else { Write-Host "[missing] $k  (see docs/setup.md)" }
+    if (Test-Path $checks[$k]) { Write-Host "[ok]      $k" } else { Write-Host "[missing] $k  (see README: Fresh machine)" }
 }
