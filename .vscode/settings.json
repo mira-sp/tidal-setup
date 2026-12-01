@@ -1,0 +1,7 @@
+{
+  // The Tidal extension automatically uses BootTidal.hs from the workspace root,
+  // so open this repo folder in VS Code to get the repo's boot config.
+  "files.associations": {
+    "*.scd": "supercollider"
+  }
+}

@@ -1,0 +1,15 @@
+d1 $ s "bd*4"
+
+setcps (140/60/4)
+
+hush
+
+d1 $ note "-12 ~ ~ ~ ~ ~ -12 ~ ~ ~ -9 ~ ~ ~ ~ ~" # s "808bd:3" # cut 1 # shape 0.4 # gain 1.15
+
+d2 $ s "~ ~ sn ~" # crush 8 # gain 1.1
+
+d3 $ every 4 (within (0.75,1) (fast 2)) $ s "hh*8" # gain 0.8 # hpf 5000
+
+d4 $ s "arpy" # up "0 ~ ~ 3 ~ ~ 7 ~ ~ ~ 3 ~ ~ ~ ~ ~" # sustain 0.3 # gain 0.8
+
+d5 $ s "cp*16" # gain (range 0.4 1 saw) # crush 6

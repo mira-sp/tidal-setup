@@ -1,0 +1,60 @@
+/*
+  SuperCollider startup: boots scsynth + SuperDirt for TidalCycles.
+
+  Loaded by the small loader that scripts/install.ps1 writes to
+  %LOCALAPPDATA%\SuperCollider\startup.scd, so this file in the repo is the
+  single source of truth.
+
+  Audio device is picked automatically (first match wins):
+    1. ASIO audio interface (MOTU M4, Focusrite, ...)  -> low latency
+    2. Onboard output via WASAPI (Sennheiser HD 560 S on the rear jack)
+  To see every device name:  ServerOptions.devices.do(_.postln);
+*/
+var repoDir = thisProcess.nowExecutingPath.dirname.dirname;   // .../music-setup
+var devices = ServerOptions.devices;
+var find = { |patterns|
+    var found;
+    patterns.do { |p| found = found ?? { devices.detect { |name| name.containsi(p) } } };
+    found
+};
+var asio = find.([ "ASIO : MOTU", "ASIO : Focusrite", "ASIO : Audient", "ASIO : SSL" ]);
+
+if(asio.notNil) {
+    s.options.device = asio;                   // one ASIO driver handles in + out
+    "*** Audio: % (ASIO)".format(asio).postln;
+} {
+    s.options.inDevice = find.([ "Windows WASAPI : Mikrofon", "Windows WASAPI : Microphone" ]);
+    s.options.outDevice = find.([ "Windows WASAPI : Lautsprecher (High Definition Audio Device)" ]);
+    "*** Audio: % -> % (WASAPI fallback)".format(s.options.inDevice, s.options.outDevice).postln;
+};
+
+s.options.sampleRate = 48000;              // must match the device format in Windows
+s.options.numBuffers = 1024 * 256;         // room for lots of samples
+s.options.memSize = 8192 * 32;             // RAM for delays/reverbs
+s.options.numWireBufs = 128;
+s.options.maxNodes = 1024 * 32;
+s.options.numOutputBusChannels = 2;        // stereo out (M4 has 4: raise to 4 for split outputs)
+s.options.numInputBusChannels = 2;         // inputs 1+2 -> bass via Katana XLR out, mic
+
+s.latency = 0.3;                           // raise if Tidal posts "late" messages
+
+s.reboot {
+    s.waitForBoot {
+        ~dirt.stop;
+        ~dirt = SuperDirt(2, s);
+        ~dirt.loadSoundFiles;                                  // default Dirt-Samples
+        if(PathName(repoDir +/+ "samples").folders.notEmpty) {
+            ~dirt.loadSoundFiles(repoDir +/+ "samples/*");     // own samples: samples/<name>/*.wav
+        };
+        s.sync;
+
+        // Own SynthDefs: every .scd file in supercollider/synthdefs/
+        (repoDir +/+ "supercollider/synthdefs/*.scd").pathMatch.do { |f| f.load };
+        s.sync;
+
+        ~dirt.start(57120, 0 ! 12);                            // 12 orbits = d1..d12
+        12.do { |i| currentEnvironment[("d" ++ (i + 1)).asSymbol] = ~dirt.orbits[i] };
+
+        "*** SuperDirt ready for Tidal on port 57120 ***".postln;
+    };
+};

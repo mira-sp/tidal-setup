@@ -1,0 +1,14 @@
+# Audio files: own samples and recordings stay local by default (they get big).
+# To version a small sample folder anyway: git add -f samples/<name>
+samples/*/
+recordings/
+*.wav
+*.aif
+*.aiff
+*.flac
+*.mp3
+
+# SuperCollider / editor junk
+*.scd.bak*
+.DS_Store
+Thumbs.db
