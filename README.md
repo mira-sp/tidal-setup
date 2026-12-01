@@ -1,4 +1,4 @@
-# music-setup
+# tidal set up
 
 Live-coding and bass setup on Windows: **TidalCycles** patterns → **SuperDirt / SuperCollider** →
 audio interface → headphones, with a bass amp feeding back into the computer.
