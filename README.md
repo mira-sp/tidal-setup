@@ -34,7 +34,8 @@ interface if one is connected, otherwise the onboard output.
 | `supercollider/startup.scd` | Device auto-detect, server options, SuperDirt boot |
 | `supercollider/synthdefs/` | Own synths, loaded at boot (e.g. `s "superbass"`) |
 | `samples/` | Own samples, one folder per sound name: `samples/<name>/*.wav` → `s "<name>"` (audio is git-ignored) |
-| `scripts/install.ps1` | Points SuperCollider's startup file at this repo |
+| `scripts/install.ps1` / `install.sh` | Points SuperCollider's startup file at this repo (Windows / Linux) |
+| `scripts/bazzite-setup.sh` | One-time Linux setup in an Arch container (see below) |
 
 ## Hardware notes
 
@@ -43,12 +44,28 @@ interface if one is connected, otherwise the onboard output.
 - Interface on a **rear** USB port. Every Windows audio device set to **48 kHz**.
 - Bluetooth to the Katana is only for the Tone Studio app and playback, not for recording.
 
-## Fresh machine
+## Fresh machine: Windows
 
 1. Install SuperCollider 3.14.1, then in the IDE: `Quarks.install("SuperDirt", "v1.7.4"); thisProcess.recompile;`
 2. Copy `SC3plugins` from the sc3-plugins 3.14.1 `Windows-64bit` release zip into `%LOCALAPPDATA%\SuperCollider\Extensions\`.
 3. Install ghcup, then `cabal update && cabal install --lib tidal`, plus the VS Code *TidalCycles* extension.
 4. `powershell -ExecutionPolicy Bypass -File scripts/install.ps1`
+
+## Fresh machine: Linux (Bazzite)
+
+Bazzite's system is read-only and Fedora only has SuperCollider 3.13, so everything runs in an
+**Arch Linux container** (Distrobox, preinstalled on Bazzite) with the same versions as on Windows.
+The container shares your home folder and uses the host's PipeWire for audio.
+
+```bash
+git clone https://github.com/mira-sp/tidal-setup.git ~/music-setup
+cd ~/music-setup && ./scripts/bazzite-setup.sh
+```
+
+Then start **SuperCollider IDE (on tidal)** and **Visual Studio Code (on tidal)** from the app menu,
+and open the repo folder in VS Code. On Linux, scsynth is a JACK client on PipeWire. If there's no
+sound, connect SuperCollider's outputs to your device in **qpwgraph** (Flathub). A USB interface
+like the MOTU M4 is class-compliant and works without a driver.
 
 **Troubleshooting:** `late` messages → raise `s.latency`. Server won't boot → a device isn't at 48 kHz.
 The post window line `*** Audio: ...` shows which device was picked.
