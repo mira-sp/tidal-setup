@@ -25,13 +25,14 @@ if(thisProcess.platform.name == \windows) {
 
     if(asio.notNil) {
         s.options.device = asio;               // one ASIO driver handles in + out
+        s.options.sampleRate = 48000;          // ASIO: the driver switches to this rate
         "*** Audio: % (ASIO)".format(asio).postln;
     } {
+        s.options.sampleRate = nil;            // WASAPI: must use the device's own rate
         s.options.inDevice = find.([ "Windows WASAPI : Mikrofon", "Windows WASAPI : Microphone" ]);
         s.options.outDevice = find.([ "Windows WASAPI : Lautsprecher (High Definition Audio Device)" ]);
         "*** Audio: % -> % (WASAPI fallback)".format(s.options.inDevice, s.options.outDevice).postln;
     };
-    s.options.sampleRate = 48000;          // must match the device format in Windows
 } {
     "*** Audio: JACK via PipeWire (%)".format(thisProcess.platform.name).postln;
 };

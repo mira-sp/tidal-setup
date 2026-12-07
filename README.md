@@ -41,7 +41,8 @@ interface if one is connected, otherwise the onboard output.
 
 - **Katana balanced XLR out → interface input**: switch on `PRE` (amp tone) or `DIRECT` (clean bass).
   Phantom power (**48V**) **off**, gain low at first.
-- Interface on a **rear** USB port. Every Windows audio device set to **48 kHz**.
+- Interface on a **rear** USB port. With ASIO, SuperCollider runs at **48 kHz** (the driver switches).
+  The WASAPI fallback uses whatever rate the onboard device is set to in Windows.
 - Bluetooth to the Katana is only for the Tone Studio app and playback, not for recording.
 
 ## Fresh machine: Windows
@@ -67,5 +68,5 @@ and open the repo folder in VS Code. On Linux, scsynth is a JACK client on PipeW
 sound, connect SuperCollider's outputs to your device in **qpwgraph** (Flathub). A USB interface
 like the MOTU M4 is class-compliant and works without a driver.
 
-**Troubleshooting:** `late` messages → raise `s.latency`. Server won't boot → a device isn't at 48 kHz.
+**Troubleshooting:** `late` messages → raise `s.latency`. Server won't boot on WASAPI → set input and output devices to the same rate in Windows.
 The post window line `*** Audio: ...` shows which device was picked.
