@@ -63,6 +63,20 @@ s.reboot {
         ~dirt.start(57120, 0 ! 12);                            // 12 orbits = d1..d12
         12.do { |i| currentEnvironment[("d" ++ (i + 1)).asSymbol] = ~dirt.orbits[i] };
 
+        // Master limiter after everything SuperDirt plays, so stacked synths don't clip.
+        // Re-created after Ctrl+. via ServerTree. Overall level: ~dirt.orbits.do { |o| o.amp = 0.25 };
+        SynthDef(\masterLimiter, { |level = 0.9|
+            ReplaceOut.ar(0, Limiter.ar(In.ar(0, 2), level, 0.01))
+        }).add;
+        s.sync;
+        if(~startLimiter.notNil) { ServerTree.remove(~startLimiter, s) };   // re-run of this file
+        ~startLimiter = {
+            if(~limiter.notNil and: { ~limiter.isPlaying }) { ~limiter.free };
+            ~limiter = Synth.tail(RootNode(s), \masterLimiter).register;
+        };
+        ~startLimiter.value;
+        ServerTree.add(~startLimiter, s);
+
         "*** SuperDirt ready for Tidal on port 57120 ***".postln;
     };
 };
