@@ -36,6 +36,7 @@ interface if one is connected, otherwise the onboard output.
 | `samples/` | Own samples, one folder per sound name: `samples/<name>/*.wav` → `s "<name>"` (audio is git-ignored) |
 | `scripts/install.ps1` / `install.sh` | Points SuperCollider's startup file at this repo (Windows / Linux) |
 | `scripts/bazzite-setup.sh` | One-time Linux setup in an Arch container (see below) |
+| `SOUNDS.md` | Every installed sample and synth with its parameters; rebuild with `bash scripts/gen-sounds.sh` after adding sounds |
 
 ## Hardware notes
 
