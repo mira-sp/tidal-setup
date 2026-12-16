@@ -17,9 +17,7 @@ d1 $ struct "t@3 t@6 t@2 t@5"
 d2 $ struct "t(3,8)" 
     $ note "d3" # s "supersquare"
 
-d3 $ struct "<[t@3 t!6] [t@3 t!5]>" $ note "d3 <fs3 a3> cs3" |+ note "[12, -7, 5]"  # s "supersquare" # voice 0.3 # lpf 1200
-
-d5 $ struct "[~ t]*4"
+d3 $ struct "[~ t]*4"
     $ note "d3 <fs3 a3> cs3" |+ note "[12, -7, 5]"
     # s "supersquare"
     # legato 0.5
@@ -34,11 +32,11 @@ d6 $ (0.125 ~>) $ struct "t@3 t@6 t@2 t@5"
 
 d6 $ s "~ yeah ~ ~" # n "<0 5 12>" # room 0.3          -- a shout on beat 2, different each cycle
 
-d6 $ s "alphabet*4" # n "<[7 4 11 14] [3 0 13 2]>"     -- spells "helo" / "danc"
+d6 $ s "alphabet*4" # n "< [13 2 4 3 0]>"     -- spells "helo" / "danc"
 
 d7 $ chop 8 $ s "speech" # n 2 # speed "<1 0.5 -1>"    -- glitchy: chopped, slowed, reversed
 
-d6 $ s "speakspell*2" # n (irand 12) # crush 6         -- random robot words, bitcrushed
+d7 $ s "speakspell*2" # n (irand 12) # crush 6         -- random robot words, bitcrushed
 
 
 -- arp
@@ -47,8 +45,7 @@ d8 $ segment 32
     $ note (fast "<4 8>" "c3 ds3 g3 c3 ds3 g3 gs3 as3") |+ note 18
     # s "supersquare"
     # sustain 0.1
-
-# room 1 # size 0.8
-   # sustain 0.1
+    # room 1 # size 0.8
+    # sustain 0.1
 
 hush
