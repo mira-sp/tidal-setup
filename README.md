@@ -35,7 +35,7 @@ interface if one is connected, otherwise the onboard output.
 | `supercollider/synthdefs/` | Own synths, loaded at boot (e.g. `s "superbass"`) |
 | `samples/` | Own samples, one folder per sound name: `samples/<name>/*.wav` → `s "<name>"` (audio is git-ignored) |
 | `scripts/install.ps1` / `install.sh` | Points SuperCollider's startup file at this repo (Windows / Linux) |
-| `scripts/bazzite-setup.sh` | One-time Linux setup in an Arch container (see below) |
+| `scripts/fedora-setup.sh` | One-time Linux setup in a Fedora container (see below) |
 | `SOUNDS.md` | Every installed sample and synth with its parameters; rebuild with `bash scripts/gen-sounds.sh` after adding sounds |
 
 ## Hardware notes
@@ -55,17 +55,21 @@ interface if one is connected, otherwise the onboard output.
 
 ## Fresh machine: Linux (Bazzite)
 
-Bazzite's system is read-only and Fedora only has SuperCollider 3.13, so everything runs in an
-**Arch Linux container** (Distrobox, preinstalled on Bazzite) with the same versions as on Windows.
-The container shares your home folder and uses the host's PipeWire for audio.
+Bazzite's system is read-only, so everything except VS Code runs in a **Fedora 44 container** (Distrobox,
+preinstalled on Bazzite) with the same versions as on Windows. Fedora 44 doesn't package SuperCollider,
+so the script builds it and sc3-plugins from source. The container shares your home folder and uses the
+host's PipeWire for audio.
 
 ```bash
-git clone https://github.com/mira-sp/tidal-setup.git ~/music-setup
-cd ~/music-setup && ./scripts/bazzite-setup.sh
+git clone https://github.com/mira-sp/tidal-setup.git ~/tidal-setup
+cd ~/tidal-setup && ./scripts/fedora-setup.sh        # container "music", or pass another name
 ```
 
-Then start **SuperCollider IDE (on tidal)** and **Visual Studio Code (on tidal)** from the app menu,
-and open the repo folder in VS Code. On Linux, scsynth is a JACK client on PipeWire. If there's no
+Then start **SuperCollider IDE (on music)** from the app menu and open the repo folder in your normal VS Code.
+The script installs the Tidal extension and sets `tidalcycles.ghciPath` for both the regular and the Flatpak
+VS Code. If VS Code was open, run *Developer: Reload Window* once.
+
+On Linux, scsynth is a JACK client on PipeWire. If there's no
 sound, connect SuperCollider's outputs to your device in **qpwgraph** (Flathub). A USB interface
 like the MOTU M4 is class-compliant and works without a driver.
 

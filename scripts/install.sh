@@ -26,4 +26,5 @@ check() { # name, then candidate paths
     echo "[missing] $name  (see README: Linux)"
 }
 check "SuperDirt quark" "$data/downloaded-quarks/SuperDirt"
-check "sc3-plugins" "$data/Extensions/SC3plugins" /usr/share/SuperCollider/Extensions/SC3plugins
+check "sc3-plugins" "$data/Extensions/SC3plugins" /usr/share/SuperCollider/Extensions/SC3plugins \
+    /usr/local/share/SuperCollider/Extensions/SC3plugins
